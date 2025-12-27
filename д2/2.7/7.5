@@ -1,0 +1,52 @@
+from typing import Any
+def format_report(report_title: str, *data: str, **properties: Any) -> None:
+    """
+    Форматирует и выводит отчет с заголовком, данными и свойствами.
+    Args:
+        report_title (str): Название отчета
+        *data (str): Произвольное количество строк с данными отчета
+        **properties (Any): Произвольные именованные аргументы с метаданными отчета
+    """
+    title_line = f"--- Отчет: {report_title} ---"
+    print(title_line)
+    print("Данные:")
+    if data:
+        for item in data:
+            print(f" - {item}")
+    else:
+        print(" - (нет данных)")
+    print("\nСвойства:")
+    if properties:
+        for key, value in properties.items():
+            print(f" - {key}: {value}")
+    else:
+        print(" - (нет свойств)")
+    print("-" * len(title_line))
+if __name__ == "__main__":
+    print("Пример 1: Полный отчет")
+    format_report(
+        "Ежедневный отчет",
+        "Продажи выросли на 10%",
+        "Новых клиентов: 5",
+        "Обработано заявок: 42",
+        author="Сидоров А.В.",
+        date="2025-11-04",
+        status="утвержден"
+    )
+    print("\n" + "=" * 50 + "\n")
+    print("Пример 2: Отчет с минимальными данными")
+    format_report(
+        "Краткий отчет",
+        "Все системы работают нормально"
+    )
+    print("\n" + "=" * 50 + "\n")
+    print("Пример 3: Отчет только со свойствами")
+    format_report(
+        "Мета-отчет",
+        department="IT",
+        version="2.1",
+        priority="высокий"
+    )  
+    print("\n" + "=" * 50 + "\n")
+    print("Пример 4: Пустой отчет")
+    format_report("Пустой отчет")

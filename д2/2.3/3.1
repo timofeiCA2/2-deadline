@@ -1,0 +1,16 @@
+fruits = {
+    "яблоки": 5,
+    "бананы": 3,
+    "апельсины": 10,
+    "арбузы": 33
+}
+print("Начальное состояние:")
+for fruit, count in fruits.items():
+    print(f"За прилавком есть {count} {fruit}")
+print("\nПродали 2 яблока...")
+fruits["яблоки"] -= 2
+print("Ашот Похититель Арбузов украл все арбузы...")
+fruits["арбузы"] = 0
+print("\nИтоговое состояние:")
+for fruit, count in fruits.items():
+    print(f"За прилавком осталось {count} {fruit}")

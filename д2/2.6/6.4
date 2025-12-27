@@ -1,0 +1,19 @@
+def find_max(a, b):
+    """
+    Принимает два числа и возвращает большее из них.
+    Args:
+        a (int/float): Первое число
+        b (int/float): Второе число
+    Returns:
+        int/float: Максимальное из двух чисел
+    """
+    if a > b:
+        return a
+    else:
+        return b
+print("Нахождение максимального числа:")
+print(f"max(101, 25) = {find_max(101, 25)}")
+print(f"max(-5, 10) = {find_max(-5, 10)}")
+print(f"max(7.5, 7.2) = {find_max(7.5, 7.2)}")
+print(f"max(0, 0) = {find_max(0, 0)}")
+print(f"max(-10, -20) = {find_max(-10, -20)}")

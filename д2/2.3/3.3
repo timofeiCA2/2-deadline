@@ -1,0 +1,40 @@
+phone_book = {
+    "Иван": "89161234567",
+    "Мария": "89169876543",
+    "Алексей": "89161112233"
+}
+while True:
+    print("\n--- Телефонная книга ---")
+    print("1 - Показать все контакты")
+    print("2 - Добавить контакт")
+    print("3 - Удалить контакт")
+    print("4 - Выйти")
+    choice = input("Выберите действие (1-4): ")
+    if choice == "1":
+        print("\nВсе контакты:")
+        if phone_book:
+            for name, phone in phone_book.items():
+                print(f"{name}: {phone}")
+        else:
+            print("Телефонная книга пуста")
+    elif choice == "2":
+        name = input("Введите имя контакта: ")
+        if name in phone_book:
+            print(f"Контакт '{name}' уже существует!")
+        else:
+            phone = input("Введите номер телефона: ")
+            phone_book[name] = phone
+            print(f"Контакт '{name}' успешно добавлен")
+    
+    elif choice == "3":
+        name = input("Введите имя контакта для удаления: ")
+        if name in phone_book:
+            del phone_book[name]
+            print(f"Контакт '{name}' успешно удален")
+        else:
+            print(f"Контакт '{name}' не найден")
+    elif choice == "4":
+        print("Выход из программы...")
+        exit()
+    else:
+        print("Неверный выбор. Попробуйте снова.")

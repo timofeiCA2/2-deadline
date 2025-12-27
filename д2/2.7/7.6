@@ -1,0 +1,80 @@
+from typing import List, Set, Any
+def find_common_elements(list1: List[Any], list2: List[Any]) -> List[Any]:
+    """
+    Находит общие элементы между двумя списками и возвращает их в виде нового списка.
+    Функция удаляет дубликаты в результирующем списке. Порядок элементов
+    в возвращаемом списке соответствует порядку первого вхождения в list1.
+    Args:
+        list1 (List[Any]): Первый список элементов
+        list2 (List[Any]): Второй список элементов
+        
+    Returns:
+        List[Any]: Список, содержащий общие элементы обоих списков без дубликатов
+        
+    Examples:
+        >>> find_common_elements([1, 2, 3, 4, 5], [4, 5, 6, 7])
+        [4, 5]
+        >>> find_common_elements(['a', 'b', 'c'], ['b', 'c', 'd', 'e'])
+        ['b', 'c']
+    """
+    set1: Set[Any] = set(list1)
+    set2: Set[Any] = set(list2)
+    
+    common_set: Set[Any] = set1.intersection(set2)
+    result = []
+    seen = set()
+    for item in list1:
+        if item in common_set and item not in seen:
+            result.append(item)
+            seen.add(item)
+    return result
+if __name__ == "__main__":
+    print("Тест 1: Числовые списки с дубликатами")
+    list1 = [1, 2, 3, 4, 5, 5]
+    list2 = [4, 5, 6, 7, 8, 5]
+    result = find_common_elements(list1, list2)
+    print(f"list1 = {list1}")
+    print(f"list2 = {list2}")
+    print(f"Общие элементы: {result}")
+    print("\n" + "=" * 50 + "\n")
+    print("Тест 2: Строковые списки")
+    fruits1 = ["яблоко", "банан", "апельсин", "груша"]
+    fruits2 = ["банан", "киви", "апельсин", "виноград"]
+    result = find_common_elements(fruits1, fruits2)
+    print(f"fruits1 = {fruits1}")
+    print(f"fruits2 = {fruits2}")
+    print(f"Общие фрукты: {result}")
+    print("\n" + "=" * 50 + "\n")
+    print("Тест 3: Списки без общих элементов")
+    list3 = [1, 2, 3]
+    list4 = [4, 5, 6]
+    result = find_common_elements(list3, list4)
+    print(f"list3 = {list3}")
+    print(f"list4 = {list4}")
+    print(f"Общие элементы: {result}")
+    print("\n" + "=" * 50 + "\n")
+    print("Тест 4: Одинаковые списки")
+    list5 = [1, 2, 3, 2, 1]
+    list6 = [3, 2, 1, 1, 2]
+    result = find_common_elements(list5, list6)
+    print(f"list5 = {list5}")
+    print(f"list6 = {list6}")
+    print(f"Общие элементы: {result}")
+    print("\n" + "=" * 50 + "\n")
+    print("Тест 5: Смешанные типы данных")
+    mixed1 = [1, "hello", 3.14, True]
+    mixed2 = ["hello", 3.14, False, 1]
+    result = find_common_elements(mixed1, mixed2)
+    print(f"mixed1 = {mixed1}")
+    print(f"mixed2 = {mixed2}")
+    print(f"Общие элементы: {result}")
+    print("\n" + "=" * 50 + "\n")
+    print("Тест 6: Пустые списки")
+    empty1 = []
+    empty2 = [1, 2, 3]
+    result1 = find_common_elements(empty1, empty2)
+    result2 = find_common_elements(empty2, empty1)
+    result3 = find_common_elements([], [])
+    print(f"find_common_elements([], [1,2,3]) = {result1}")
+    print(f"find_common_elements([1,2,3], []) = {result2}")
+    print(f"find_common_elements([], []) = {result3}")

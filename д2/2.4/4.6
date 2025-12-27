@@ -1,0 +1,146 @@
+import random
+
+def print_field(field):
+    """Выводит игровое поле"""
+    print("\n   0  1  2")
+    for i in range(3):
+        row_str = f"{i} "
+        for j in range(3):
+            row_str += f" {field[i][j]} "
+        print(row_str)
+    print()
+
+def check_winner(field, player):
+    """Проверяет, выиграл ли игрок"""
+    # Проверяем строки
+    for i in range(3):
+        if field[i][0] == field[i][1] == field[i][2] == player:
+            return True
+    
+    # Проверяем столбцы
+    for j in range(3):
+        if field[0][j] == field[1][j] == field[2][j] == player:
+            return True
+    
+    # Проверяем диагонали
+    if field[0][0] == field[1][1] == field[2][2] == player:
+        return True
+    if field[0][2] == field[1][1] == field[2][0] == player:
+        return True
+    
+    return False
+
+def is_board_full(field):
+    """Проверяет, заполнено ли поле"""
+    for row in field:
+        if ' ' in row:
+            return False
+    return True
+
+def get_empty_cells(field):
+    """Возвращает список пустых клеток"""
+    empty_cells = []
+    for i in range(3):
+        for j in range(3):
+            if field[i][j] == ' ':
+                empty_cells.append((i, j))
+    return empty_cells
+
+def make_ai_move(field, ai_player):
+    """Делает ход ИИ"""
+    empty_cells = get_empty_cells(field)
+    
+    # 1. Пытаемся выиграть
+    for cell in empty_cells:
+        temp_field = [row[:] for row in field]  # копируем поле
+        temp_field[cell[0]][cell[1]] = ai_player
+        if check_winner(temp_field, ai_player):
+            return cell
+    
+    # 2. Пытаемся блокировать игрока
+    human_player = 'O' if ai_player == 'X' else 'X'
+    for cell in empty_cells:
+        temp_field = [row[:] for row in field]
+        temp_field[cell[0]][cell[1]] = human_player
+        if check_winner(temp_field, human_player):
+            return cell
+    
+    # 3. Ходим в центр, если свободен
+    if (1, 1) in empty_cells:
+        return (1, 1)
+    
+    # 4. Ходим в угол
+    corners = [(0, 0), (0, 2), (2, 0), (2, 2)]
+    available_corners = [c for c in corners if c in empty_cells]
+    if available_corners:
+        return random.choice(available_corners)
+    
+    # 5. Любая свободная клетка
+    return random.choice(empty_cells)
+
+def play_game():
+    """Основная функция игры"""
+    print("=== КРЕСТИКИ-НОЛИКИ ===")
+    print("Выберите режим игры:")
+    print("1 - Два игрока")
+    print("2 - Игра против компьютера")
+    
+    mode = input("Ваш выбор (1-2): ")
+    
+    # Инициализация поля
+    field = [[' ', ' ', ' '],
+             [' ', ' ', ' '], 
+             [' ', ' ', ' ']]
+    
+    current_player = 'X'
+    game_over = False
+    
+    print_field(field)
+    
+    while not game_over:
+        if mode == '1' or (mode == '2' and current_player == 'X'):
+            # Ход человека
+            try:
+                print(f"Ход игрока {current_player}")
+                row = int(input("Введите номер строки (0-2): "))
+                col = int(input("Введите номер столбца (0-2): "))
+                
+                if not (0 <= row <= 2 and 0 <= col <= 2):
+                    print("Ошибка: координаты должны быть от 0 до 2!")
+                    continue
+                
+                if field[row][col] != ' ':
+                    print("Ошибка: клетка уже занята!")
+                    continue
+                
+                field[row][col] = current_player
+                
+            except ValueError:
+                print("Ошибка: введите числа от 0 до 2!")
+                continue
+        
+        elif mode == '2' and current_player == 'O':
+            # Ход комьптера 
+            print("Ход компьютера...")
+            row, col = make_ai_move(field, 'O')
+            field[row][col] = 'O'
+            print(f"Компьютер пошел в клетку ({row}, {col})")
+        
+        print_field(field)
+        
+        # Проверяем победу
+        if check_winner(field, current_player):
+            if mode == '2' and current_player == 'O':
+                print("Компьютер победил! 🤖")
+            else:
+                print(f"Игрок {current_player} победил")
+            game_over = True
+            continue
+        if is_board_full(field):
+            print("Ничья")
+            game_over = True
+            continue
+        current_player = 'O' if current_player == 'X' else 'X'
+    print("Игра окончена!")
+if __name__ == "__main__":
+    play_game()

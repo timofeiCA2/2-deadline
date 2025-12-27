@@ -1,0 +1,19 @@
+print("Введите текст (пустая строка для завершения):")
+text_lines = []
+while True:
+    line = input()
+    if line == "":
+        break
+    text_lines.append(line)
+full_text = " ".join(text_lines)
+import string
+for punctuation in string.punctuation:
+    full_text = full_text.replace(punctuation, "")
+words = full_text.lower().split()
+word_count = {}
+for word in words:
+    if word in word_count:
+        word_count[word] += 1
+    else:
+        word_count[word] = 1
+print(f"\nСтатистика слов: {word_count}")

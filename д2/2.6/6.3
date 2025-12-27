@@ -1,0 +1,18 @@
+def power(number, exponent=2):
+    """
+    Возводит число в указанную степень.
+    Если степень не указана, возводит в квадрат.
+    Args:
+        number (int/float): Число для возведения в степень
+        exponent (int, optional): Степень. По умолчанию 2.
+    Returns:
+        int/float: Результат возведения в степень
+    """
+    return number ** exponent
+print("Тестирование функции power:")
+print(f"3 в степени 3 = {power(3, 3)}")
+print(f"5 в квадрате (по умолчанию) = {power(5)}")
+print(f"2 в степени 10 = {power(2, 10)}")
+print(f"4 в кубе = {power(4, 3)}")
+print(f"10 в степени 1 = {power(10, 1)}")
+print(f"7 в квадрате = {power(7)}")

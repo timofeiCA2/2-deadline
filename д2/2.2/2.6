@@ -1,0 +1,26 @@
+n = int(input("Введите размер спирали: "))
+spiral = [[0 for _ in range(n)] for _ in range(n)]
+x = n // 2
+y = n // 2 if n % 2 != 0 else n // 2 - 1
+directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+dir_index = 0
+num = 1
+step = 1
+spiral[x][y] = num
+while num < n * n:
+    for _ in range(2):
+        dx, dy = directions[dir_index % 4]
+        for _ in range(step):
+            if num >= n * n:
+                break
+            x += dx
+            y += dy
+            num += 1
+            if 0 <= x < n and 0 <= y < n:
+                spiral[x][y] = num
+        dir_index += 1 
+    step += 1
+for i in range(n):
+    for j in range(n):
+        print(f"{spiral[i][j]:2}", end=" ")
+    print()

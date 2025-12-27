@@ -1,0 +1,35 @@
+def build_user_profile(user_id: int, **kwargs: str) -> dict:
+    """
+    Создает профиль пользователя на основе обязательного user_id
+    и произвольных именованных аргументов.
+    
+    Args:
+        user_id (int): Уникальный идентификатор пользователя
+        **kwargs (str): Произвольные именованные аргументы с дополнительной информацией
+        
+    Returns:
+        dict: Словарь с профилем пользователя, включающий user_id и все дополнительные данные
+    """
+    profile = {"user_id": user_id}
+    profile.update(kwargs)
+    return profile
+if __name__ == "__main__":
+    profile1 = build_user_profile(101, name="Анна", status="online", email="anna@example.com")
+    print("Пример 1:")
+    print(profile1)
+    profile2 = build_user_profile(
+        202,
+        name="Петр",
+        age="28",
+        city="Москва",
+        phone="+7-999-123-45-67",
+        hobby="программирование"
+    )
+    print("\nПример 2:")
+    print(profile2)
+    profile3 = build_user_profile(303, name="Мария")
+    print("\nПример 3:")
+    print(profile3)
+    profile4 = build_user_profile(404)
+    print("\nПример 4:")
+    print(profile4)

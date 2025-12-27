@@ -1,0 +1,13 @@
+import random
+numbers = [random.randint(1, 100) for _ in range(10)]
+print(f"Исходный список: {numbers}")
+even_numbers = []
+for num in numbers:
+    if num % 2 == 0:
+        even_numbers.append(num)
+print(f"Четные числа: {even_numbers}")
+large_numbers = []
+for num in numbers:
+    if num > 50:
+        large_numbers.append(num)
+print(f"Числа больше 50: {large_numbers}")

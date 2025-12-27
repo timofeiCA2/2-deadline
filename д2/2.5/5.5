@@ -1,0 +1,40 @@
+math_students = {"Alice", "Bob", "Charlie", "David"}
+physics_students = {"Bob", "David", "Eve", "Frank"}
+cs_students = {"Alice", "Charlie", "Eve", "Grace"}
+print("Исходные данные:")
+print(f"Математика: {math_students}")
+print(f"Физика: {physics_students}")
+print(f"Информатика: {cs_students}")
+print("\n" + "="*50)
+all_three = math_students.intersection(physics_students, cs_students)
+print(f"\nСтуденты, которые посещают все три курса: {all_three}")
+two_or_more = (math_students & physics_students) | \
+              (math_students & cs_students) | \
+              (physics_students & cs_students) | \
+              all_three
+all_students = math_students.union(physics_students, cs_students)
+only_one = all_students - two_or_more
+print(f"Студенты, которые посещают только один курс: {only_one}")
+math_not_physics = math_students - physics_students
+print(f"Студенты, которые посещают математику, но не физику: {math_not_physics}")
+print(f"Общее количество уникальных студентов: {len(all_students)}")
+print("\n" + "="*50)
+print("\nДополнительная статистика:")
+math_and_physics = math_students.intersection(physics_students)
+print(f"Студенты, посещающие математику и физику: {math_and_physics}")
+math_or_cs = math_students.union(cs_students)
+print(f"Студенты, посещающие математику или информатику: {math_or_cs}")
+print(f"(количество: {len(math_or_cs)})")
+physics_not_cs = physics_students - cs_students
+print(f"Студенты, посещающие физику, но не информатику: {physics_not_cs}")
+print("\n" + "="*50)
+print("\nСводная таблица посещаемости:")
+for student in sorted(all_students):
+    courses = []
+    if student in math_students:
+        courses.append("Математика")
+    if student in physics_students:
+        courses.append("Физика")
+    if student in cs_students:
+        courses.append("Информатика")
+    print(f"{student}: {', '.join(courses)}")

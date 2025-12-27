@@ -1,0 +1,216 @@
+from random import randint
+
+class FruitStallCRM:
+    def __init__(self, stall_name):
+        self.stall_name = stall_name
+        self.money = 1000  # начальный капитал
+        self.day = 1
+        
+        # Инициализация словарей
+        self.counter = {
+            "яблоки": {"max": 20, "current": 10},
+            "бананы": {"max": 15, "current": 8},
+            "апельсины": {"max": 25, "current": 12},
+            "арбузы": {"max": 10, "current": 3}
+        }
+        
+        self.store = {
+            "яблоки": {"max": 100, "current": 50},
+            "бананы": {"max": 80, "current": 40},
+            "апельсины": {"max": 120, "current": 60},
+            "арбузы": {"max": 50, "current": 20}
+        }
+        
+        self.price = {
+            "яблоки": {"sale_price": 50, "purchase_price": 30},
+            "бананы": {"sale_price": 40, "purchase_price": 25},
+            "апельсины": {"sale_price": 60, "purchase_price": 40},
+            "арбузы": {"sale_price": 200, "purchase_price": 150}
+        }
+    
+    def show_status(self):
+        print(f"\n=== День {self.day} ===")
+        print(f"Ларек: {self.stall_name}")
+        print(f"Деньги: {self.money} руб.")
+        print(f"\nНа прилавке:")
+        for fruit, info in self.counter.items():
+            print(f"  {fruit}: {info['current']}/{info['max']}")
+        
+        print(f"\nНа складе:")
+        for fruit, info in self.store.items():
+            print(f"  {fruit}: {info['current']}/{info['max']}")
+    
+    def restock_counter(self, fruit, amount):
+        if fruit not in self.counter:
+            print(f"Фрукт '{fruit}' не найден!")
+            return
+        
+        if amount <= 0:
+            print("Количество должно быть положительным!")
+            return
+        
+        # Проверяем, есть ли фрукты на складе
+        if self.store[fruit]["current"] < amount:
+            print(f"Недостаточно {fruit} на складе!")
+            return
+        
+        # Проверяем, вместится ли на прилавок
+        available_space = self.counter[fruit]["max"] - self.counter[fruit]["current"]
+        if amount > available_space:
+            print(f"На прилавок поместится только {available_space} {fruit}")
+            amount = available_space
+        
+        # Перемещаем фрукты
+        self.store[fruit]["current"] -= amount
+        self.counter[fruit]["current"] += amount
+        print(f"Перемещено {amount} {fruit} на прилавок")
+    
+    def sell_fruits(self):
+        print("\n--- Продажи за день ---")
+        daily_income = 0
+        
+        for fruit in self.counter:
+            if self.counter[fruit]["current"] > 0:
+                # Шанс продажи каждого фрукта - 70%
+                for _ in range(self.counter[fruit]["current"]):
+                    if randint(1, 100) <= 70:  # 70% шанс продажи
+                        self.counter[fruit]["current"] -= 1
+                        daily_income += self.price[fruit]["sale_price"]
+        
+        self.money += daily_income
+        print(f"Продано фруктов на сумму: {daily_income} руб.")
+        return daily_income
+    
+    def update_prices(self):
+        print("\n--- Обновление цен ---")
+        for fruit in self.price:
+            change = randint(-10, 10)  # изменение цены от -10 до +10
+            self.price[fruit]["sale_price"] += change
+            self.price[fruit]["purchase_price"] += change // 2
+            
+            if change > 0:
+                print(f"Цена на {fruit} выросла на {change} руб.")
+            elif change < 0:
+                print(f"Цена на {fruit} упала на {abs(change)} руб.")
+    
+    def ashot_attack(self):
+        # 20% шанс атаки Ашота
+        if randint(1, 100) <= 20:
+            print("\n⚠️  АШОТ ПОХИТИТЕЛЬ АРБУЗОВ АТАКУЕТ!")
+            
+            # Выбираем случайный фрукт на прилавке
+            available_fruits = [f for f in self.counter if self.counter[f]["current"] > 0]
+            if available_fruits:
+                stolen_fruit = available_fruits[randint(0, len(available_fruits)-1)]
+                
+                # Крадем от 50% до 100% фруктов
+                steal_percent = randint(50, 100) / 100
+                stolen_amount = int(self.counter[stolen_fruit]["current"] * steal_percent)
+                
+                self.counter[stolen_fruit]["current"] -= stolen_amount
+                print(f"Ашот украл {stolen_amount} {stolen_fruit} с прилавка!")
+    
+    def purchase_fruits(self):
+        print("\n--- Закупка фруктов ---")
+        print("Доступные фрукты для закупки:")
+        
+        for i, fruit in enumerate(self.store, 1):
+            cost = self.price[fruit]["purchase_price"]
+            print(f"{i}. {fruit} - {cost} руб./шт.")
+        
+        try:
+            choice = int(input("Выберите фрукт (1-4): ")) - 1
+            if choice < 0 or choice >= len(self.store):
+                print("Неверный выбор!")
+                return
+            
+            fruit = list(self.store.keys())[choice]
+            max_can_buy = self.store[fruit]["max"] - self.store[fruit]["current"]
+            
+            if max_can_buy <= 0:
+                print(f"Склад {fruit} заполнен!")
+                return
+            
+            amount = int(input(f"Сколько {fruit} купить? (до {max_can_buy}): "))
+            
+            if amount <= 0 or amount > max_can_buy:
+                print(f"Неверное количество!")
+                return
+            
+            total_cost = amount * self.price[fruit]["purchase_price"]
+            
+            if total_cost > self.money:
+                print(f"Недостаточно денег! Нужно {total_cost} руб., есть {self.money} руб.")
+                return
+            
+            self.store[fruit]["current"] += amount
+            self.money -= total_cost
+            print(f"Куплено {amount} {fruit} за {total_cost} руб.")
+            
+        except ValueError:
+            print("Ошибка ввода!")
+    
+    def play_day(self):
+        self.show_status()
+        
+        while True:
+            print("\n--- Действия ---")
+            print("1 - Пополнить прилавок")
+            print("2 - Купить фрукты")
+            print("3 - Завершить день")
+            
+            action = input("Выберите действие: ")
+            
+            if action == "1":
+                print("\nКакой фрукт пополнить?")
+                for i, fruit in enumerate(self.counter, 1):
+                    print(f"{i}. {fruit}")
+                
+                try:
+                    choice = int(input("Выберите фрукт (1-4): ")) - 1
+                    if 0 <= choice < len(self.counter):
+                        fruit = list(self.counter.keys())[choice]
+                        amount = int(input(f"Сколько {fruit} переместить? "))
+                        self.restock_counter(fruit, amount)
+                except ValueError:
+                    print("Ошибка ввода!")
+            
+            elif action == "2":
+                self.purchase_fruits()
+            
+            elif action == "3":
+                # Завершение дня
+                self.sell_fruits()
+                self.update_prices()
+                self.ashot_attack()
+                self.day += 1
+                break
+            
+            else:
+                print("Неверное действие!")
+    
+    def start_game(self):
+        print(f"=== Добро пожаловать в CRM систему Ларька '{self.stall_name}' ===")
+        print("Ваша цель: прожить 10 дней, пока полиция не поймает Ашота")
+        print(f"Начальный капитал: {self.money} руб.")
+        
+        while self.day <= 10 and self.money > 0:
+            print(f"\n{'='*50}")
+            self.play_day()
+            
+            if self.money <= 0:
+                print("\n ВЫ ПРОИГРАЛИ ")
+                print("Вам пришлось закрыть бизнес и уехать обратно на арбузные плантации...")
+                break
+        
+        if self.day > 10:
+            print(f"\n ПОБЕДА! ")
+            print("Вы прожили 10 дней! Полиция поймала Ашота Похитителя Арбузов!")
+            print(f"Ваш итоговый капитал: {self.money} руб.")
+            print("Теперь вы можете спокойно вести свой фруктовый бизнес!")
+
+# Запуск игры
+if __name__ == "__main__":
+    stall_name = input("Введите название вашего ларька: ")
+    game = FruitStallCRM(stall_name)
+    game.start_game()

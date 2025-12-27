@@ -1,0 +1,21 @@
+def display_user_profile(name, age, city):
+    """
+    Принимает информацию о пользователе и выводит её в отформатированном виде.
+    Args:
+        name (str): Имя пользователя
+        age (int): Возраст пользователя
+        city (str): Город пользователя
+    """
+    print("Профиль пользователя:")
+    print(f"Имя: {name}")
+    print(f"Возраст: {age}")
+    print(f"Город: {city}")
+    print("-" * 20)
+print("Пример 1: аргументы переданы по порядку")
+display_user_profile("Анна", 25, "Санкт-Петербург")
+print("\nПример 2: именованные аргументы (не по порядку)")
+display_user_profile(age=28, name="Иван", city="Москва")
+print("\nПример 3: смешанный способ")
+display_user_profile("Мария", city="Казань", age=30)
+print("\nПример 4: еще один вариант")
+display_user_profile(city="Новосибирск", age=22, name="Алексей")

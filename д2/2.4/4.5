@@ -1,0 +1,35 @@
+import string
+print("Введите текст (Ctrl+D или Ctrl+Z + Enter для завершения):")
+lines = []
+try:
+    while True:
+        line = input()
+        if line == "":
+            break
+        lines.append(line)
+except EOFError:
+    pass
+text = " ".join(lines)
+translator = str.maketrans('', '', string.punctuation)
+clean_text = text.translate(translator)
+words = clean_text.lower().split()
+if not words:
+    print("Текст не содержит слов!")
+else:
+    longest_word = max(words, key=len)
+    shortest_word = min(words, key=len)
+    print(f"\nСамое длинное слово: '{longest_word}' ({len(longest_word)} символов)")
+    print(f"Самое короткое слово: '{shortest_word}' ({len(shortest_word)} символов)")
+    total_length = sum(len(word) for word in words)
+    avg_length = total_length / len(words)
+    print(f"Средняя длина слова: {avg_length:.1f} символов")
+    word_count = {}
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+    sorted_words = sorted(word_count.items(), key=lambda x: x[1], reverse=True)
+    print("\nТоп-5 самых частых слов:")
+    for i, (word, count) in enumerate(sorted_words[:5], 1):
+        print(f"{i}. '{word}' - {count} раз")

@@ -1,0 +1,17 @@
+grades = []
+print("Добавляем 5 оценок...")
+for _ in range(5):
+    import random
+    grade = random.randint(1, 5)
+    grades.append(grade)
+print(f"Текущие оценки: {grades}")
+if len(grades) >= 2:
+    first_grade = grades.pop(0)
+    last_grade = grades.pop()
+    print(f"Удалены оценки: первая - {first_grade}, последняя - {last_grade}")
+if len(grades) > 0:
+    average = sum(grades) / len(grades)
+    print(f"Средний балл: {average:.1f}")
+else:
+    print("Список оценок пуст")
+print(f"Итоговые оценки: {grades}")

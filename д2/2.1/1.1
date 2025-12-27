@@ -1,0 +1,10 @@
+number = int(input("Введите положительное целое число: "))
+total_sum = 0
+temp = abs(number)  # берем модуль на случай отрицательных чисел
+
+while temp > 0:
+    digit = temp % 10  # получаем последнюю цифру
+    total_sum += digit  # добавляем к сумме
+    temp //= 10  # удаляем последнюю цифру
+
+print(f"Сумма цифр числа {number}: {total_sum}")

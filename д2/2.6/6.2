@@ -1,0 +1,29 @@
+def simple_calculator(num1, num2, operator):
+    """
+    Принимает два числа и оператор, возвращает результат операции.
+    Args:
+        num1 (int/float): Первое число
+        num2 (int/float): Второе число
+        operator (str): Оператор ('+', '-', '*', '/')
+    Returns:
+        int/float: Результат операции
+    """
+    if operator == '+':
+        return num1 + num2
+    elif operator == '-':
+        return num1 - num2
+    elif operator == '*':
+        return num1 * num2
+    elif operator == '/':
+        if num2 == 0:
+            return "Ошибка: деление на ноль!"
+        return num1 / num2
+    else:
+        return "Ошибка: неизвестный оператор!"
+print("Тестирование калькулятора:")
+print(f"10 + 5 = {simple_calculator(10, 5, '+')}")
+print(f"10 - 5 = {simple_calculator(10, 5, '-')}")
+print(f"10 * 5 = {simple_calculator(10, 5, '*')}")
+print(f"10 / 5 = {simple_calculator(10, 5, '/')}")
+print(f"10 / 0 = {simple_calculator(10, 0, '/')}")
+print(f"10 ? 5 = {simple_calculator(10, 5, '?')}")

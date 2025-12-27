@@ -1,0 +1,21 @@
+import random
+temperatures = [random.randint(10, 25) for _ in range(14)]
+print(f"Температуры за 14 дней: {temperatures}")
+max_temp = max(temperatures)
+min_temp = min(temperatures)
+print(f"Максимальная температура: {max_temp}°C")
+print(f"Минимальная температура: {min_temp}°C")
+avg_temp = sum(temperatures) / len(temperatures)
+print(f"Средняя температура: {avg_temp:.1f}°C")
+days_above_avg = 0
+for temp in temperatures:
+    if temp > avg_temp:
+        days_above_avg += 1
+print(f"Дней с температурой выше средней: {days_above_avg}")
+sorted_temps = sorted(temperatures)
+print(f"Температуры по возрастанию: {sorted_temps}")
+fahrenheit_temps = []
+for temp in temperatures:
+    f_temp = temp * 9/5 + 32
+    fahrenheit_temps.append(round(f_temp, 1))
+print(f"Температуры в Фаренгейтах: {fahrenheit_temps}")

@@ -1,0 +1,65 @@
+from typing import List, Dict, Union
+def calc_avg(numbers: List[Union[int, float]]) -> float:
+    """
+    Вычисляет среднее арифметическое значение списка чисел.
+    Args:
+        numbers (List[Union[int, float]]): Список чисел для вычисления среднего
+    Returns:
+        float: Среднее арифметическое значение. Возвращает 0.0 для пустого списка.
+    """
+    if not numbers:
+        return 0.0
+    return sum(numbers) / len(numbers)
+def fmt_fio(parts: List[str], capitalize: bool = True) -> str:
+    """
+    Форматирует ФИО из отдельных частей.
+    Args:
+        parts (List[str]): Список строк, представляющих части ФИО 
+                           (обычно [фамилия, имя, отчество])
+        capitalize (bool, optional): Приводить ли каждую часть к формату с заглавной буквы.
+                                     По умолчанию True.
+    Returns:
+        str: Отформатированное ФИО в виде строки
+    """
+    fio = " ".join(parts)
+    if capitalize:
+        return fio.title()
+    return fio
+def filter_scores(data_dict: Dict[str, int], min_value: int) -> Dict[str, int]:
+    """
+    Фильтрует словарь с оценками, оставляя только те, которые не ниже минимального значения.
+    Args:
+        data_dict (Dict[str, int]): Словарь, где ключи - названия предметов,
+                                    значения - оценки
+        min_value (int): Минимальное значение оценки для включения в результат
+        
+    Returns:
+        Dict[str, int]: Новый словарь, содержащий только оценки выше или равные min_value
+    """
+    result = {}
+    for key, value in data_dict.items():
+        if value >= min_value:
+            result[key] = value           
+    return result
+if __name__ == "__main__":
+    print("=== Тестирование функции calc_avg ===")
+    print(f"calc_avg([10, 20, 30, 40]) = {calc_avg([10, 20, 30, 40])}")
+    print(f"calc_avg([5, 15, 25]) = {calc_avg([5, 15, 25])}")
+    print(f"calc_avg([]) [пустой список] = {calc_avg([])}")
+    print(f"calc_avg([3.5, 4.0, 4.5]) = {calc_avg([3.5, 4.0, 4.5])}")
+    print("\n=== Тестирование функции fmt_fio ===")
+    print(f"fmt_fio(['петров', 'иван', 'сергеевич']) = '{fmt_fio(['петров', 'иван', 'сергеевич'])}'")
+    print(f"fmt_fio(['сидорова', 'анна', 'валерьевна'], capitalize=False) = '{fmt_fio(['сидорова', 'анна', 'валерьевна'], capitalize=False)}'")
+    print(f"fmt_fio(['иванов', 'петр'], capitalize=True) = '{fmt_fio(['иванов', 'петр'], capitalize=True)}'")
+    print("\n=== Тестирование функции filter_scores ===")
+    scores = {"math": 95, "history": 78, "english": 88, "art": 92}
+    print(f"Исходные оценки: {scores}")
+    print(f"filter_scores(scores, 90) = {filter_scores(scores, 90)}")
+    print(f"filter_scores(scores, 80) = {filter_scores(scores, 80)}")
+    print(f"filter_scores(scores, 100) = {filter_scores(scores, 100)}")
+    print("\n=== Комбинированный пример ===")
+    student_scores = {"физика": 85, "химия": 92, "биология": 78}
+    avg_score = calc_avg(list(student_scores.values()))
+    print(f"Средний балл студента: {avg_score:.2f}")
+    filtered = filter_scores(student_scores, 80)
+    print(f"Предметы с оценкой выше 80: {filtered}")
